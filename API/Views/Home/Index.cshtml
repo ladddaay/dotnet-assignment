@@ -1,0 +1,82 @@
+﻿@model Domain.DTOs.ProductsDashboardViewDto
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<h1>Products</h1>
+
+<button onclick="document.getElementById('createProductDialog').showModal()">
+    Add Product
+</button>
+
+
+<h4>Total Products: @Model.TotalProductCount</h4>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Category</th>
+        </tr>
+
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Products.Any())
+        {
+            foreach (var product in Model.Products)
+            {
+                <tr>
+                    <td>@product.Name</td>
+                    <td>@product.Price</td>
+                    <td>@product.Quantity</td>
+                    <td>@product.Category</td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="4">No products available</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<dialog id="createProductDialog">
+    <form asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+
+        <h3>Create Product</h3>
+
+        <div>
+            <label>Name</label><br />
+            <input name="Name" />
+        </div>
+
+        <div>
+            <label>Price</label><br />
+            <input name="Price" type="number" />
+        </div>
+
+        <div>
+            <label>Quantity</label><br />
+            <input name="Quantity" type="number" />
+        </div>
+
+        <div>
+            <label>Category</label><br />
+            <input name="Category" />
+        </div>
+
+        <br />
+
+        <button type="submit">Save</button>
+        <button type="button"
+                onclick="document.getElementById('createProductDialog').close()">
+            Cancel
+        </button>
+    </form>
+</dialog>

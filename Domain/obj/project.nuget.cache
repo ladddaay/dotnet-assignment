@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "q+98OFN6E8k=",
+  "success": true,
+  "projectFilePath": "C:\\Projects\\dotnet-session-assignment\\ims\\Domain\\Domain.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\ladddaay\\.nuget\\packages\\microsoft.extensions.dependencyinjection\\10.0.2\\microsoft.extensions.dependencyinjection.10.0.2.nupkg.sha512",
+    "C:\\Users\\ladddaay\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\10.0.2\\microsoft.extensions.dependencyinjection.abstractions.10.0.2.nupkg.sha512"
+  ],
+  "logs": []
+}
